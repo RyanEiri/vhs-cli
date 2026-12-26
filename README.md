@@ -848,6 +848,20 @@ Sourced from [OpenModelDB](https://openmodeldb.info/). Verify each model's licen
 | `ToonVHS-1x` | 1× | [ToonVHS 1x](https://openmodeldb.info/models/1x-ToonVHS) | Sharpen/denoise animation without resizing |
 | `VHS-Sharpen-1x` | 1× | [VHS Sharpen 1x](https://openmodeldb.info/models/1x-VHS-Sharpen) | Sharpen/denoise live-action without resizing |
 
+### Models added after a blind comparison — ROCm only
+
+These need the `driver.py` from vhs-gui (`tools/realesrgan-rocm/`). They are not in the
+`models-v1` archives; vhs-gui's `docs/INSTALL.md` (Model weights) has the download links,
+checksums and the conversion to `.safetensors`.
+
+| Model | Scale | Licence | Notes |
+|---|---|---|---|
+| `2x_LiveActionV1` | 2× | CC BY-NC-SA 4.0 (non-commercial) | Live-action film; did best for film in the comparison |
+| `realesr-general-x4v3` | 4× | BSD 3-Clause | Live-action; faster than `realesrgan-x4plus` |
+| `realesr-animevideov3-x4` | 4× | BSD 3-Clause | Animation; faster than `realesrgan-x4plus-anime` |
+
+The comparison used short clips. Try a few minutes of a tape before upscaling all of it.
+
 ### Where to place models
 
 **ROCm backend** (`.pth`): `~/opt/realesrgan-rocm/models/`. Each model also needs an entry in `MODEL_MAP` in `~/opt/realesrgan-rocm/driver.py`.
